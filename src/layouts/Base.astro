@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import gf from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import schema from '../data/schema.json';
+import { nav, email, footer, enquiry } from '../data/site';
+interface Props { title: string; description: string; canonical?: string; jsonld?: string[]; image?: string; noindex?: boolean; current?: string }
+const { title, description, canonical = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, ''), jsonld = [], image = '/og-image.jpg', noindex = false, current = '' } = Astro.props;
+const url = 'https://www.quantweb.co.uk' + canonical;
+const fonts = `@font-face{font-family:'Geist';src:url(${gf}) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:'Geist Fallback';src:local('Arial');size-adjust:100%;ascent-override:92%;descent-override:22%;line-gap-override:0%}`;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content="website" /><meta property="og:site_name" content="QuantWeb" />
+<meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<meta property="og:url" content={url} /><meta property="og:image" content={'https://www.quantweb.co.uk' + image} /><meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FAFAF8" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href={gf} as="font" type="font/woff2" crossorigin />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<style set:html={fonts}></style>
+<script is:inline>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json" set:html={schema.business}></script>
+{jsonld.map((j) => <script type="application/ld+json" set:html={j}></script>)}
+<slot name="head" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="q" viewBox="0 0 100 100"><circle cx="46" cy="46" r="33" fill="none" stroke="currentColor" stroke-width="15"/><path d="M46.4 57H67.6L97.1 86.5H75.9Z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="sr" href="#top">Skip to content</a>
+<header class="head" data-head>
+  <div class="wrap">
+    <a class="logo" href="/"><svg class="q" aria-hidden="true"><use href="#q"/></svg><span class="sr">Q</span>uantWeb</a>
+    <nav class="nav" aria-label="Main">{nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}</nav>
+    <a class="ghost" href="/#contact">Start a project</a>
+    <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" data-sheet aria-hidden="true">
+  <div class="sheet-top"><a class="logo" href="/"><svg class="q" aria-hidden="true"><use href="#q"/></svg><span class="sr">Q</span>uantWeb</a><button class="menu-btn" type="button" data-menu-close>Close</button></div>
+  <nav aria-label="Menu">{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/#faq">FAQ</a></nav>
+  <div class="sheet-foot"><a class="qbtn" href="/#contact">Start a project <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a><a class="ulink" href={`mailto:${email}`}>{email}</a></div>
+</div>
+<main id="top"><slot /></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="/"><img src="/brand/qw-logo-on-light.svg" alt="QuantWeb" width="77" height="40" loading="lazy" decoding="async" /></a>
+        <ul><li><a class="ulink" href={`mailto:${email}`}>{email}</a></li><li>{enquiry.place}</li></ul>
+        <a class="qbtn" href="/#contact" style="margin-top:18px">Start a project <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+      </div>
+      {footer.cols.map((c) => <div><h2>{c.h}</h2><ul>{c.items.map(([l, h]) => <li><a href={h} rel={h.startsWith('http') ? 'noopener' : undefined}>{l}</a></li>)}</ul></div>)}
+    </div>
+    <div class="foot-base"><span>© 2026 QuantWeb</span><a href="/privacy">Privacy Policy</a></div>
+  </div>
+</footer>
+<script>import '../scripts/core.js';</script>
+</body>
+</html>

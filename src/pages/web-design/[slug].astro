@@ -1,0 +1,9 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import areas from '../../data/areas.json';
+export function getStaticPaths() {
+  return Object.values(areas as any).filter((p: any) => p.slug !== 'web-design').map((p: any) => ({ params: { slug: p.slug.split('/').pop() }, props: { page: p } }));
+}
+const { page } = Astro.props;
+---
+<AreaPage page={page} />

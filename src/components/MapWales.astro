@@ -1,0 +1,34 @@
+---
+// The 62 towns at the coordinates published in the old site's own structured data. Coast: Natural Earth (public domain).
+// zoom="town" frames the pinned town; zoom="fit" frames the highlighted towns; default shows the whole region.
+import geo from '../data/geo.json';
+interface Props { highlight?: string[]; pin?: string; zoom?: 'town' | 'fit'; title?: string }
+const { highlight = [], pin = '', zoom, title = 'Map of the 62 towns QuantWeb covers in South and West Wales' } = Astro.props;
+const W = geo.wales.w, H = geo.wales.h, R = H / W;
+const hi = new Set(highlight); const p = geo.towns.find((t) => t.slug === pin);
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+let vb = [0, 0, W, H];
+if (zoom === 'town' && p) { const w = 520, h = w * R; vb = [clamp(p.x - w / 2, -30, W - w + 30), clamp(p.y - h / 2, -20, H - h + 20), w, h]; }
+if (zoom === 'fit' && hi.size) {
+  const ts = geo.towns.filter((t) => hi.has(t.slug)); const xs = ts.map((t) => t.x), ys = ts.map((t) => t.y);
+  const w = Math.min(W, Math.max(Math.max(...xs) - Math.min(...xs) + 220, (Math.max(...ys) - Math.min(...ys) + 170) / R, 500)), h = w * R;
+  vb = [clamp((Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, -30, W - w + 30), clamp((Math.max(...ys) + Math.min(...ys)) / 2 - h / 2, -20, H - h + 20), w, h];
+}
+const k = vb[2] / W; const r = 6.5 * Math.max(k, .62); const ps = 92 * Math.max(k, .5);
+const right = (x: number) => x > vb[0] + vb[2] * .72;
+---
+<svg class="map" viewBox={vb.map((n) => Math.round(n * 10) / 10).join(' ')} style={`--k:${Math.max(k, .62).toFixed(3)}`} role="img" aria-label={title}>
+  <path class="land" d={geo.wales.d} />
+  {geo.towns.filter((t) => t.slug !== pin).map((t) => (
+    <a class:list={['town', hi.has(t.slug) && 'hi']} href={`/web-design/${t.slug}`} aria-label={`Web design ${t.name}`}>
+      <circle cx={t.x} cy={t.y} r={r} /><circle cx={t.x} cy={t.y} r={r * 2.4} style="fill:transparent;stroke:none" />
+      <text x={right(t.x) ? t.x - r * 2 : t.x + r * 2} y={t.y - r * 1.7} text-anchor={right(t.x) ? 'end' : 'start'}>{t.name}</text>
+    </a>
+  ))}
+  {p && (
+    <g class="pin">
+      <svg x={p.x - ps * .46} y={p.y - ps * .46} width={ps} height={ps} viewBox="0 0 100 100"><circle cx="46" cy="46" r="26" fill="var(--paper)" /><use href="#q" /></svg>
+      <text class="pin-t" x={right(p.x) ? p.x - ps * .5 : p.x + ps * .62} y={p.y + ps * .1} text-anchor={right(p.x) ? 'end' : 'start'}>{p.name}</text>
+    </g>
+  )}
+</svg>

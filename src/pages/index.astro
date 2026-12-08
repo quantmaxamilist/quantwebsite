@@ -1,0 +1,316 @@
+---
+// Homepage, clean version (8 Dec 2026). Near-white, small medium-weight headings, one accent.
+// The one rich element is the work itself: three angled windows with live client sites scrolling in them.
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Enquiry from '../components/Enquiry.astro';
+import { meta, hero, work, how, services, areas, faq, about, links } from '../data/site';
+import { cases, mediaKey } from '../data/work';
+
+const by = (slug: string) => cases.find((c) => c.slug === slug)!;
+// each hero window plays a short visit to a client site, then moves on to its second one.
+// RS1 Capital and Dream Home Mortgages are left out of the hero at Jack's request (8 Dec 2026); Boxed Fresh is off the
+// site altogether (same day), so Loughside plays on its own in the third window.
+const stack = [
+  { x: 0, y: 0, w: 46, sites: ['goldtrop-fishing', 'voyager-camper-conversions'] },
+  { x: 0, y: 32.2, w: 22.2, sites: ['asteria', 'jaggerz-takeaway'] },
+  { x: 23.8, y: 32.2, w: 22.2, sites: ['loughside-boat-sales'] },
+].map((s) => ({ ...s, list: s.sites.map(by) }));
+const featured = ['goldtrop-fishing', 'voyager-camper-conversions', 'asteria', 'loughside-boat-sales', 'dream-home-mortgages', 'jaggerz-takeaway'].map(by);
+// the moving band of client logos from the old site (Jack, 8 Dec 2026). The eight navy logos are the old site's own
+// files; Goldtrop's and Loughside's are their own logos, painted the same navy. Sizes are the old site's display sizes.
+const logos = [
+  { k: 'goldtrop', name: 'Goldtrop Fishing', w: 157, h: 54 }, { k: 'loughside', name: 'Loughside Boat Sales', w: 110, h: 65 },
+  { k: 'asteria', name: 'Asteria', w: 165, h: 36 }, { k: 'voyager', name: 'Voyager Camper Conversions', w: 194, h: 48 },
+  { k: 'dreamhome', name: 'Dream Home Mortgages', w: 86, h: 75 }, { k: 'vector', name: 'Vector Specialist', w: 77, h: 75 },
+  { k: 'rs1', name: 'RS1 Capital', w: 89, h: 60 }, { k: 'scarlatt', name: 'Scarlatt Property Development', w: 151, h: 42 },
+  { k: 'ecoheat', name: 'EcoHeat ASHP', w: 125, h: 50 }, { k: 'jaggerz', name: 'Jaggerz Takeaway', w: 67, h: 65 },
+];
+const rowA = cases.slice(0, 6), rowB = [...cases.slice(6), cases[0]];
+const counties = ['Pembrokeshire', 'Carmarthenshire', 'Ceredigion', 'Swansea', 'Neath Port Talbot', 'Bridgend', 'Vale of Glamorgan', 'Cardiff', 'Rhondda Cynon Taf', 'Merthyr Tydfil', 'Caerphilly', 'Newport', 'Torfaen', 'Monmouthshire', 'Blaenau Gwent'];
+const slug = (s: string) => s.toLowerCase().replace(/ /g, '-');
+const faqLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+const href = (h?: string) => (h === 'reviews' ? links.reviews : h);
+---
+<Base title={meta.title} description={meta.description} canonical="" jsonld={[faqLd]}>
+  <link slot="head" rel="preload" as="image" href={`/media/reel/w-${mediaKey[stack[0].list[0].slug]}.webp`} fetchpriority="high" />
+
+  <!-- 1. Hero -->
+  <section class="hero" data-hero>
+    <canvas class="ink" data-ink aria-hidden="true"></canvas>
+    <div class="stack" aria-hidden="true" data-stack>
+      <div class="stack-in" data-plane>
+        {stack.map(({ x, y, w, list }) => (
+          <div class="win" data-win style={`--x:${x};--y:${y};--w:${w}`}>
+            <div class="win-bar"><i></i><i></i><i></i><span data-dom>{list[0].domain}</span></div>
+            <div class="win-view">
+              {list.map((c, k) => (
+                <video class:list={[k === 0 && 'is-on']} muted playsinline loop={list.length === 1} preload="none" poster={k === 0 ? `/media/reel/w-${mediaKey[c.slug]}.webp` : undefined} data-poster={`/media/reel/w-${mediaKey[c.slug]}.webp`} data-src={`/media/reel/w-${mediaKey[c.slug]}.mp4`} data-dom={c.domain}></video>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>{hero.eyebrow}</p>
+        <h1><em>{hero.h1.accent}</em> {hero.h1.rest}</h1>
+        <p class="lead">{hero.sub}</p>
+        <div class="btns">
+          <a class="qbtn" href="#contact">{hero.cta} <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+          <a class="ghost" href="/work">{hero.cta2}</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="facts">
+        {hero.facts.map((f) => (
+          <li>{f.href ? <a href={href(f.href)} rel="noopener"><b>{f.n}</b><span>{f.l}</span></a> : <><b>{f.n}</b><span>{f.l}</span></>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1b. Clients: the old site's logo band, moving -->
+  <section class="logos" aria-label="Clients with live QuantWeb sites">
+    <div class="mq">
+      <div class="mq-tr">
+        {[...logos, ...logos].map((l, i) => (
+          <img src={`/media/logos/${l.k}.webp`} alt={i < logos.length ? l.name : ''} width={l.w} height={l.h} style={`--w:${l.w}`} loading="lazy" decoding="async" aria-hidden={i >= logos.length ? 'true' : undefined} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Who we are, in two sentences -->
+  <section class="sec about" id="about">
+    <div class="wrap about-grid">
+      <h2 class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>{about.h2}</h2>
+      <p class="about-p" data-rise>{about.lead} <span>{about.rest}</span></p>
+    </div>
+  </section>
+
+  <!-- 3. Work: the one dark panel on the page -->
+  <section class="workp on-ink" id="work">
+    <div class="wrap">
+      <div class="workp-head">
+        <h2>{work.h2}</h2>
+      </div>
+      <div class="wgrid">
+        {featured.map((c) => (
+          <a class="wcard" href={`/work/${c.slug}`} data-card data-rise>
+            <div class="wcard-m">
+              <img src={`/media/work/${mediaKey[c.slug]}-desk-900.webp`} srcset={`/media/work/${mediaKey[c.slug]}-desk-900.webp 900w, /media/work/${mediaKey[c.slug]}-desk-1600.webp 1600w`} sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="1000" alt={`${c.name} website`} loading="lazy" decoding="async" />
+              <video muted loop playsinline preload="none" data-src={`/media/reel/${mediaKey[c.slug]}.mp4`}></video>
+            </div>
+            <div class="wcard-b">
+              <div><h3>{c.name}</h3><p>{c.meta}</p></div>
+              <span class="wcard-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+            </div>
+            <ul class="wcard-chips">{c.chips.slice(0, 3).map((t) => <li>{t}</li>)}</ul>
+          </a>
+        ))}
+      </div>
+      <div class="workp-foot"><a class="qbtn qbtn--paper" href="/work">{work.all} <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a></div>
+    </div>
+  </section>
+
+  <!-- 4. Services -->
+  <section class="sec" id="services">
+    <div class="wrap split">
+      <div class="split-l">
+        <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>{services.eyebrow}</p>
+        <h2>{services.h2}</h2>
+        <p class="lead">{services.unsure}</p>
+      </div>
+      <ol class="svc">
+        {services.items.map((s, i) => (
+          <li data-rise><span class="svc-n">{String(i + 1).padStart(2, '0')}</span><h3>{s.name}</h3><div class="svc-b"><p>{s.p}</p><ul class="svc-t">{s.tags.map((t) => <li>{t}</li>)}</ul></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. How it works -->
+  <section class="sec how" id="how">
+    <div class="wrap">
+      <div class="shead">
+        <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>{how.eyebrow}</p>
+        <h2>{how.h2}</h2>
+      </div>
+      <ol class="steps">
+        {how.steps.map((s, i) => (
+          <li data-rise><span class="svc-n">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. All ten, angled and moving -->
+  <section class="tilt" aria-label="All ten client sites">
+    <div class="tilt-in">
+      {[rowA, rowB].map((row, r) => (
+        <div class:list={['tilt-row', r === 1 && 'tilt-row--b']}>
+          {[...row, ...row].map((c, i) => (
+            <a href={`/work/${c.slug}`} tabindex={i >= row.length ? -1 : undefined} aria-hidden={i >= row.length ? 'true' : undefined}>
+              <img src={`/media/work/${mediaKey[c.slug]}-desk-900.webp`} width="900" height="563" alt={i >= row.length ? '' : `${c.name} website`} loading="lazy" decoding="async" />
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7. Where we work -->
+  <section class="sec" id="areas">
+    <div class="wrap split">
+      <div class="split-l">
+        <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>{areas.eyebrow}</p>
+        <h2>{areas.h2}</h2>
+      </div>
+      <div class="areas-r">
+        <p class="lead">{areas.sub}</p>
+        <p class="lead">{areas.local}</p>
+        <ul class="chips">{counties.map((c) => <li><a class="chip" href={`/web-design/${slug(c)}`}>{c}</a></li>)}<li><a class="chip chip--all" href="/web-design">{areas.all}</a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Questions -->
+  <section class="sec faqs" id="faq">
+    <div class="wrap split">
+      <div class="split-l">
+        <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>FAQ</p>
+        <h2>{faq.h2}</h2>
+      </div>
+      <Faq items={faq.items} />
+    </div>
+  </section>
+
+  <Enquiry />
+</Base>
+
+<style>
+  /* hero */
+  .hero { --u: min(.92vw, 1.36svh); position: relative; overflow: clip; min-height: min(calc(100svh - var(--head)), 880px); display: flex; flex-direction: column; }
+  .hero-in { flex: 1; display: flex; align-items: center; position: relative; z-index: 2; pointer-events: none; }
+  .hero-copy { max-width: 33.5rem; display: grid; gap: 22px; justify-items: start; pointer-events: auto; padding-block: 5vh 3vh; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { max-width: 27em; }
+  .hero .btns { margin-top: 6px; }
+  .facts { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 4vw, 64px); padding: 22px 0 26px; border-top: 1px solid var(--line); }
+  .facts li, .facts a { display: flex; align-items: baseline; gap: .55em; }
+  .facts b { font-weight: 500; font-size: 1.0625rem; letter-spacing: -.03em; }
+  .facts span { font-size: .8125rem; color: var(--mute); }
+  .facts a:hover span { color: var(--ink); }
+
+  /* three windows on one angled sheet: a large one over two smaller ones, none hiding another */
+  .stack { position: absolute; left: 44vw; top: 0; bottom: 0; width: calc(var(--u) * 46); z-index: 1; pointer-events: none; perspective: 2400px; perspective-origin: 20% 45%; display: grid; align-items: center; }
+  .stack-in { position: relative; height: calc(var(--u) * 47.9); margin-bottom: calc(var(--u) * 5.5); transform-origin: 0 50%; transform: rotateY(calc(-20deg + var(--ry, 0deg))) rotateX(calc(10deg + var(--rx, 0deg))) rotateZ(3.5deg); will-change: transform; }
+  .win { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); border-radius: calc(var(--u) * .8); overflow: hidden; background: var(--white); box-shadow: 0 calc(var(--u) * 2.6) calc(var(--u) * 5.5) rgba(12, 12, 13, .15), 0 4px 14px rgba(12, 12, 13, .05), 0 0 0 1px rgba(12, 12, 13, .07); }
+  .win-bar { height: calc(var(--u) * 1.8); display: flex; align-items: center; gap: calc(var(--u) * .36); padding: 0 calc(var(--u) * .8); background: var(--white); border-bottom: 1px solid var(--line); font-size: calc(var(--u) * .72); color: var(--mute); white-space: nowrap; }
+  .win-bar i { width: calc(var(--u) * .5); height: calc(var(--u) * .5); border-radius: 50%; background: #dddcd6; flex: none; }
+  .win-bar span { margin-left: calc(var(--u) * .5); }
+  .win-view { position: relative; aspect-ratio: 16 / 10; background: var(--tint); }
+  .win-view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .9s var(--ease); }
+  .win-view video.is-on { opacity: 1; }
+  :global(.js) .win { animation: winin 1.3s var(--ease) both; }
+  :global(.js) .win:nth-child(1) { animation-delay: .1s; } :global(.js) .win:nth-child(2) { animation-delay: .22s; } :global(.js) .win:nth-child(3) { animation-delay: .34s; }
+  @keyframes winin { from { opacity: 0; scale: .95; translate: 0 calc(var(--u) * 1.4); } }
+
+  /* the logo band: one track holding the list twice, moved by half its width; each logo carries its own gap so
+     the two halves match exactly */
+  .logos { padding-block: clamp(18px, 2.4vw, 30px) clamp(6px, 1.2vw, 16px); }
+  .mq { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .mq-tr { display: flex; align-items: center; width: max-content; animation: slide 46s linear infinite; }
+  .mq-tr img { flex: none; width: calc(var(--w) * 1px); max-width: none; margin-right: clamp(44px, 5vw, 72px); opacity: .5; transition: opacity .25s; }
+  .mq-tr img:hover { opacity: .95; }
+  .logos:hover .mq-tr { animation-play-state: paused; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
+  .about-grid .eyebrow { padding-top: .7em; letter-spacing: 0; font-family: var(--font-s); }
+  .about-p { font-size: clamp(1.5rem, 1rem + 1.9vw, 2.625rem); font-weight: 450; letter-spacing: -.04em; line-height: 1.14; max-width: 24em; text-wrap: pretty; }
+  .about-p span { color: #8A8A85; }
+
+  /* work panel */
+  .workp { background: var(--ink); color: var(--paper); border-radius: clamp(20px, 2.2vw, 32px); margin-inline: clamp(10px, 1.7vw, 24px); padding-block: clamp(48px, 7vw, 104px); }
+  .workp-head { margin-bottom: clamp(32px, 4.5vw, 64px); }
+  .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.6vw, 72px) clamp(18px, 2.4vw, 36px); }
+  .wcard { display: grid; gap: 16px; align-content: start; }
+  .wcard-m { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--ink-2); box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }
+  .wcard-m img, .wcard-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease), opacity .5s; }
+  .wcard-m video { opacity: 0; }
+  .wcard.is-play .wcard-m video { opacity: 1; }
+  .wcard:hover .wcard-m img, .wcard:hover .wcard-m video { transform: scale(1.025); }
+  .wcard-b { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .wcard-b h3 { font-size: clamp(1.25rem, 1rem + .9vw, 1.875rem); letter-spacing: -.04em; line-height: 1.05; }
+  .wcard-b p { font-size: .9375rem; color: var(--ink-mute); margin-top: 6px; }
+  .wcard-go { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); display: grid; place-items: center; transition: background .25s, color .25s, transform .4s var(--ease); }
+  .wcard-go svg { width: 17px; height: 17px; }
+  .wcard:hover .wcard-go { background: var(--paper); color: var(--ink); transform: rotate(-45deg); }
+  .wcard-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wcard-chips li { font-size: .75rem; padding: 5px 11px; border-radius: 99px; background: rgba(255, 255, 255, .07); color: #c9c9cf; }
+  .workp-foot { display: flex; justify-content: center; margin-top: clamp(40px, 5vw, 72px); }
+
+  /* split sections: a title that stays, a list that scrolls */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px clamp(28px, 6vw, 96px); align-items: start; }
+  .split-l { display: grid; gap: 16px; justify-items: start; position: sticky; top: calc(var(--head) + 28px); }
+  .split-l .lead { max-width: 22em; margin-top: 4px; }
+  .svc { border-top: 1px solid var(--line); }
+  .svc > li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 6px 20px; align-items: baseline; padding: clamp(20px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--line); }
+  .svc-n { font-size: .8125rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .svc h3 { font-size: clamp(1.1875rem, 1rem + .6vw, 1.5rem); }
+  .svc-b { display: grid; gap: 14px; }
+  .svc p { color: var(--mute); font-size: 1rem; line-height: 1.5; }
+  .svc-t { display: flex; flex-wrap: wrap; gap: 6px; }
+  .svc .svc-t li { display: block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: .8125rem; color: var(--ink); background: var(--white); }
+
+  /* how it works */
+  .how { padding-top: 0; }
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px clamp(16px, 2vw, 28px); }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 16px; display: grid; gap: 10px; align-content: start; }
+  .steps h3 { font-size: 1.1875rem; letter-spacing: -.03em; margin-top: 18px; }
+  .steps p { font-size: .9375rem; line-height: 1.5; color: var(--mute); }
+
+  /* the angled band */
+  .tilt { overflow: clip; padding-block: clamp(30px, 5vw, 80px); }
+  .tilt-in { display: grid; gap: clamp(12px, 1.5vw, 22px); transform: rotate(-6deg) scale(1.06); }
+  .tilt-row { display: flex; gap: clamp(12px, 1.5vw, 22px); width: max-content; animation: slide 80s linear infinite; }
+  .tilt-row--b { animation-direction: reverse; }
+  .tilt-row a { flex: none; width: clamp(240px, 27vw, 420px); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 44px rgba(12, 12, 13, .1), 0 0 0 1px rgba(12, 12, 13, .06); background: var(--tint); }
+  .tilt-row img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .tilt:hover .tilt-row { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* areas */
+  .areas-r { display: grid; gap: 14px; }
+  .areas-r .lead { max-width: 32em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip--all { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .faqs { padding-top: 0; }
+
+  @media (max-width: 1300px) { .hero-copy { max-width: 29rem; } }
+  @media (max-width: 1100px) { .hero-copy { max-width: 24rem; } .stack { left: 47vw; } }
+  @media (max-width: 1000px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc > li { grid-template-columns: 2.6rem minmax(0, 1fr); } .svc-b { grid-column: 2; }
+  }
+  @media (max-width: 860px) {
+    .hero { min-height: 0; --u: 1.86vw; }
+    .hero-in { order: 1; } .stack { order: 2; } .hero > .wrap:last-child { order: 3; }
+    .hero-copy { padding-block: 5vh 0; max-width: 33.5rem; }
+    .stack { position: relative; left: auto; top: auto; bottom: auto; width: calc(var(--u) * 46); margin: 5vh auto 3vh; perspective: 1400px; display: block; }
+    .stack-in { margin-bottom: 0; transform-origin: 50% 50%; transform: rotateY(-12deg) rotateX(7deg) rotateZ(2.5deg); }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin-top: 2vh; }
+    .facts li, .facts a { display: grid; gap: 0; }
+    .about-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .split-l { position: static; }
+    .wgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .mq-tr img { width: calc(var(--w) * .72px); } .mq-tr { animation-duration: 34s; } }
+  @media (prefers-reduced-motion: reduce) { .tilt-row, .mq-tr, :global(.js) .win { animation: none; } }
+</style>

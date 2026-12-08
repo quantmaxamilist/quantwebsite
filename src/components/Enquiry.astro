@@ -1,0 +1,39 @@
+---
+import { enquiry, email, web3formsKey } from '../data/site';
+interface Props { h2?: string; p?: string }
+const { h2 = enquiry.h2, p = enquiry.p } = Astro.props;
+---
+<section class="enq sec" id="contact">
+  <div class="wrap enq-grid">
+    <div class="enq-copy">
+      <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>{enquiry.eyebrow}</p>
+      <h2>{h2}</h2>
+      {p && <p class="lead">{p}</p>}
+      <p class="enq-mail">{enquiry.prefer} <a class="ulink" href={`mailto:${email}`}>{email}</a></p>
+      <p class="mute">{enquiry.place}</p>
+    </div>
+    <form class="enq-card" data-enquiry data-key={web3formsKey} data-email={email} novalidate>
+      <div class="field"><label for="f-name">{enquiry.fields.name}</label><input id="f-name" name="name" autocomplete="name" required /></div>
+      <div class="field"><label for="f-email">{enquiry.fields.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="f-phone">{enquiry.fields.phone}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="field"><label for="f-msg">{enquiry.fields.message}</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="enq-send">
+        <button class="qbtn" type="submit">{enquiry.cta} <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></button>
+        <p class="enq-agree">{enquiry.agree} <a class="ulink" href="/privacy">Privacy Policy</a>.</p>
+      </div>
+      <p class="enq-msg" data-form-msg role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<style>
+  .enq-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+  .enq-copy { display: grid; gap: 18px; justify-items: start; position: sticky; top: calc(var(--head) + 24px); }
+  .enq-copy h2 { max-width: 10em; }
+  .enq-mail { font-weight: 500; font-size: clamp(1.0625rem, .95rem + .5vw, 1.3125rem); letter-spacing: -.03em; margin-top: 10px; overflow-wrap: anywhere; }
+  .enq-card { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 3.6vw, 48px); display: grid; gap: 22px; box-shadow: 0 24px 60px rgba(12, 12, 13, .05); }
+  .enq-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 6px; }
+  .enq-agree { font-size: .8125rem; color: var(--mute); }
+  .enq-msg { font-size: .9375rem; color: var(--accent); min-height: 1.4em; }
+  @media (max-width: 860px) { .enq-grid { grid-template-columns: minmax(0, 1fr); } .enq-copy { position: static; } }
+</style>

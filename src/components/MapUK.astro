@@ -1,0 +1,21 @@
+---
+// Where the client sites are. Outline: Natural Earth (public domain). The readable list of clients sits beside the map.
+import geo from '../data/geo.json';
+import { places } from '../data/places';
+const S = 30;
+---
+<svg class="map ukmap" viewBox="60 170 560 562" role="img" aria-label={`Map of the UK and Ireland with a marker on ${places.map((p) => p.place).join(', ')}`}>
+  <path class="land" d={geo.uk.d} />
+  {places.map((g) => (
+    <g class="ukpin">
+      <svg x={g.x - S * .46} y={g.y - S * .46} width={S} height={S} viewBox="0 0 100 100"><circle cx="46" cy="46" r="26" fill="var(--paper)" /><use href="#q" /></svg>
+      <text class="uk-p" x={g.side === 'l' ? g.x - 20 : g.x + 24} y={g.y + 6} text-anchor={g.side === 'l' ? 'end' : 'start'}>{g.place}</text>
+    </g>
+  ))}
+</svg>
+<style>
+  .ukmap { max-height: 80vh; }
+  .ukpin { color: var(--green); }
+  .uk-p { font-family: var(--font-x); font-weight: 700; font-size: 17px; letter-spacing: -.03em; fill: var(--ink); paint-order: stroke; stroke: var(--white); stroke-width: 5px; stroke-linejoin: round; }
+  @media (max-width: 900px) { .uk-p { font-size: 21px; } }
+</style>

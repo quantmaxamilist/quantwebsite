@@ -1,0 +1,134 @@
+{
+ "goldtrop": {
+  "perf": 98,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2.31,
+  "cls": 0,
+  "bytes": 2901,
+  "date": "2026-12-07",
+  "url": "https://goldtropfishing.com/"
+ },
+ "loughside": {
+  "perf": 97,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2.41,
+  "cls": 0,
+  "bytes": 1134,
+  "date": "2026-12-07",
+  "url": "https://www.loughsideboatsales.co.uk/"
+ },
+ "asteria": {
+  "perf": 88,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 3.24,
+  "cls": 0.113,
+  "bytes": 488,
+  "date": "2026-12-07",
+  "url": "https://www.asteria-events.com/"
+ },
+ "voyager": {
+  "perf": 81,
+  "a11y": 77,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 4.55,
+  "cls": 0.001,
+  "bytes": 1444,
+  "date": "2026-12-07",
+  "url": "https://www.voyagercamperconversions.com/"
+ },
+ "dreamhome": {
+  "perf": 74,
+  "a11y": 89,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 6.72,
+  "cls": 0,
+  "bytes": 1069,
+  "date": "2026-12-07",
+  "url": "https://www.dreamhomemortgages.co.uk/"
+ },
+ "vector": {
+  "perf": 73,
+  "a11y": 98,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 7.47,
+  "cls": 0.019,
+  "bytes": 2378,
+  "date": "2026-12-07",
+  "url": "https://www.vectorspecialist.co.uk/"
+ },
+ "rs1": {
+  "perf": 69,
+  "a11y": 90,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 7.87,
+  "cls": 0.019,
+  "bytes": 1389,
+  "date": "2026-12-07",
+  "url": "https://www.rs1.uk/"
+ },
+ "scarlatt": {
+  "perf": 73,
+  "a11y": 98,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 7.28,
+  "cls": 0,
+  "bytes": 1814,
+  "date": "2026-12-07",
+  "url": "https://www.scarlatt.co.uk/"
+ },
+ "boxedfresh": {
+  "perf": 55,
+  "a11y": 95,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 15.12,
+  "cls": 0.001,
+  "bytes": 2644,
+  "date": "2026-12-08",
+  "url": "https://boxed-fresh.vercel.app/"
+ },
+ "ecoheat": {
+  "perf": 89,
+  "a11y": 95,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 3.4,
+  "cls": 0.002,
+  "bytes": 574,
+  "date": "2026-12-08",
+  "url": "https://www.ecoheatashp.co.uk/"
+ },
+ "jaggerz": {
+  "perf": 89,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 3.19,
+  "cls": 0,
+  "bytes": 708,
+  "date": "2026-12-08",
+  "url": "https://www.jaggerztakeaway.co.uk/"
+ },
+ "quantweb-old": {
+  "perf": 96,
+  "a11y": 94,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2.79,
+  "cls": 0,
+  "bytes": 1303,
+  "date": "2026-12-08",
+  "url": "https://www.quantweb.co.uk/"
+ }
+}

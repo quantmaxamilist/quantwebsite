@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | QuantWeb" description="This page could not be found." canonical="/404" noindex>
+  <section class="sec nf">
+    <div class="wrap">
+      <p class="nf-n x" aria-hidden="true">4<svg class="q"><use href="#q"/></svg>4</p>
+      <h1>Page not found</h1>
+      <div class="btns"><a class="qbtn" href="/">Home <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a><a class="ghost" href="/work">Our work</a><a class="ghost" href="/web-design">Areas</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf .wrap { display: grid; gap: 24px; justify-items: start; }
+  .nf-n { font-size: clamp(7rem, 30vw, 24rem); font-weight: 800; letter-spacing: -.06em; line-height: .8; display: flex; align-items: center; }
+  .nf-n .q { font-size: .9em; color: var(--green); margin: 0 -.02em; }
+  .nf h1 { font-size: var(--fs-h2); }
+</style>

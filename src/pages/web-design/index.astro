@@ -1,0 +1,6 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import areas from '../../data/areas.json';
+const page = (areas as any)['web-design'];
+---
+<AreaPage page={page} />

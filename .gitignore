@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.DS_Store
+public/lab
+.env
+.vercel
+.env.*
+design/old-prototypes
+.env*

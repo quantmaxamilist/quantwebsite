@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import privacy from '../data/privacy.json';
+const blocks = privacy.blocks as { t: string; html: string }[];
+---
+<Base title={privacy.title} description={privacy.description} canonical="/privacy">
+  <section class="sec">
+    <div class="wrap pv">
+      <div class="pv-h"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav><p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>QuantWeb</p>{blocks.filter((b) => b.t === 'h1').map((b) => <h1 set:html={b.html} />)}</div>
+      <div class="pv-b prose">
+        {blocks.filter((b) => b.t !== 'h1').map((b) => b.t === 'h2' ? <h2 set:html={b.html} /> : b.t === 'h3' ? <h3 set:html={b.html} /> : b.t === 'li' ? <p class="pv-li" set:html={b.html} /> : <p set:html={b.html} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .pv { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(22px, 5vw, 80px); align-items: start; }
+  .pv-h { display: grid; gap: 18px; position: sticky; top: calc(var(--head) + 24px); }
+  .crumbs { font-size: .8125rem; color: var(--mute); }
+  .pv-b { display: grid; gap: 14px; max-width: 42em; }
+  .pv-b h2 { font-size: var(--fs-h3); margin-top: 22px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
+  .pv-li { padding-left: 1.4em; position: relative; } .pv-li::before { content: ''; position: absolute; left: 0; top: .55em; width: .6em; height: .6em; border-radius: 50%; border: 2.5px solid var(--green); }
+  @media (max-width: 860px) { .pv { grid-template-columns: minmax(0, 1fr); } .pv-h { position: static; } }
+</style>

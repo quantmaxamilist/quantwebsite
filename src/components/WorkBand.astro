@@ -1,0 +1,24 @@
+---
+import Readings from './Readings.astro';
+import { mediaKey, readings, type Case } from '../data/work';
+interface Props { c: Case; n: number; eager?: boolean; tag?: 'h2' | 'h3' }
+const { c, n, eager = false, tag: T = 'h3' } = Astro.props;
+const k = mediaKey[c.slug]; const r = readings(c.slug);
+const date = r ? new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+---
+<article class="band on-band" style={`--bg:${c.bg};--fg:${c.fg};--ac:${c.ac};--acfg:${c.acfg}`}>
+  <div class="band-info">
+    <p class="band-meta">{String(n).padStart(2, '0')} — {c.meta}</p>
+    <T class="band-t"><a href={`/work/${c.slug}`}>{c.name}</a></T>
+    {r && <Readings scores={r.scores} note={`Google Lighthouse, mobile, measured ${date} on ${c.domain}`} />}
+    <p>{c.blurb}</p>
+    <div class="btns">
+      <a class="qbtn ext" href={c.url} target="_blank" rel="noopener">Visit live site <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+      <a class="ghost" href={`/work/${c.slug}`}>Case study<span class="sr">: {c.name}</span></a>
+    </div>
+  </div>
+  <div class="band-vis">
+    <div class="shot"><img src={`/media/work/${k}-desk-900.webp`} srcset={`/media/work/${k}-desk-900.webp 900w, /media/work/${k}-desk-1600.webp 1600w`} sizes="(max-width: 900px) 88vw, 48vw" width="1600" height="1000" alt={`${c.name} website, desktop`} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+    <div class="phone"><img src={`/media/work/${k}-strip-360.webp`} width="360" height="2954" alt={`${c.name} website on a phone`} loading="lazy" decoding="async" /></div>
+  </div>
+</article>

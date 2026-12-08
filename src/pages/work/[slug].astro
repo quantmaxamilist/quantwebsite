@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Readings from '../../components/Readings.astro';
+import Enquiry from '../../components/Enquiry.astro';
+import { cases, mediaKey, readings, type Case } from '../../data/work';
+export function getStaticPaths() { return cases.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Case };
+const k = mediaKey[c.slug]; const r = readings(c.slug);
+const i = cases.indexOf(c); const next = cases[(i + 1) % cases.length];
+const date = r ? new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const big = c.tier === 'feature';
+const film = ['goldtrop', 'voyager', 'asteria', 'loughside', 'dreamhome', 'jaggerz', 'rs1'].includes(k);
+---
+<Base title={`${c.name} — Our Work | QuantWeb`} description={`${c.meta}. ${c.did}`.slice(0, 158)} canonical={`/work/${c.slug}`} current="/work" image={`/media/work/${k}-desk-1600.webp`}>
+  <section class="chead on-band" style={`--bg:${c.bg};--fg:${c.fg};--ac:${c.ac};--acfg:${c.acfg}`}>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="/work">Work</a><span>{c.name}</span></nav>
+      <div class="chead-grid">
+        <div class="chead-copy">
+          <p class="band-meta">{c.tag} · {c.meta}</p>
+          <h1>{c.name}</h1>
+          <div class="btns"><a class="qbtn ext" href={c.url} target="_blank" rel="noopener">Visit live site <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a></div>
+          <p class="chead-url">{c.domain}</p>
+        </div>
+        {big && <div class="chead-shot"><img src={`/media/work/${k}-desk-1600.webp`} srcset={`/media/work/${k}-desk-900.webp 900w, /media/work/${k}-desk-1600.webp 1600w`} sizes="(max-width: 900px) 92vw, 56vw" width="1600" height="1000" alt={`${c.name} website, desktop`} fetchpriority="high" />{film && <video muted loop playsinline preload="none" data-autoplay data-src={`/media/reel/${k}.mp4`} aria-hidden="true"></video>}</div>}
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap cbody">
+      <div class="cbody-copy">
+        <div><p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>Before</p><p class="lead">{c.challenge}</p></div>
+        <div><p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>What we built</p><p class="lead">{c.did}</p></div>
+        <ul class="chips">{c.chips.map((t) => <li class="chip">{t}</li>)}</ul>
+        {r && <div class="cread"><Readings scores={r.scores} lg note={`Google Lighthouse, mobile, measured ${date} on ${c.domain}`} /></div>}
+      </div>
+      {big && (
+        <div class="cbody-vis">
+          <div class="scroller cphone"><img src={`/media/work/${k}-strip-560.webp`} width="560" height="5169" alt={`${c.name} website on a phone`} loading="lazy" decoding="async" /></div>
+          <div class="scroller cpage"><img src={`/media/work/${k}-page-960.webp`} width="960" height="4000" alt={`${c.name} website, full page`} loading="lazy" decoding="async" /></div>
+          <p class="mute cnote">Captured from the live site, 7 Dec 2026. Hover to scroll.</p>
+        </div>
+      )}
+    </div>
+  </section>
+  <section class="cnext on-band" style={`--bg:${next.bg};--fg:${next.fg}`}>
+    <a class="wrap" href={`/work/${next.slug}`}><span class="band-meta">Next · {next.meta}</span><span class="cnext-t x">{next.name}</span><i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+  </section>
+  <Enquiry />
+</Base>
+<style>
+  .chead { background: var(--bg); color: var(--fg); padding-block: 18px clamp(28px, 5vw, 72px); margin-inline: clamp(8px, 1.7vw, 24px); border-radius: var(--r); overflow: clip; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .8125rem; opacity: .75; padding-top: 8px; }
+  .crumbs a::after { content: '/'; margin-left: 8px; opacity: .5; }
+  .chead-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(24px, 4vw, 56px); }
+  .chead-copy { display: grid; gap: 20px; justify-items: start; }
+  .chead h1 { font-size: clamp(2rem, 1rem + 2.9vw, 3.75rem); line-height: 1; overflow-wrap: anywhere; }
+  .chead .qbtn { background: var(--fg); color: var(--bg); }
+  .chead .band-meta, .cnext .band-meta { color: inherit; opacity: .72; }
+  .chead-url { font-size: .875rem; opacity: .7; }
+  .chead-shot { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); margin-bottom: calc(-1 * clamp(28px, 5vw, 72px) - 20px); margin-right: -6%; }
+  .chead-shot img { width: 100%; }
+  .chead-shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .6s; }
+  .chead-shot video.is-on { opacity: 1; }
+  .cbody { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .cbody-copy { display: grid; gap: 32px; position: sticky; top: calc(var(--head) + 24px); }
+  .cbody-copy > div { display: grid; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cbody-vis { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); gap: 16px; }
+  .scroller { overflow: hidden; border-radius: 18px; box-shadow: 0 24px 60px rgba(10, 13, 11, .16); background: var(--white); }
+  .cphone { aspect-ratio: 9 / 19; border: 5px solid var(--ink); border-radius: 26px; }
+  .cpage { aspect-ratio: 9 / 9.5; border-radius: 12px; }
+  .cnote { grid-column: 1 / -1; font-size: .8125rem; }
+  .cnext { background: var(--bg); color: var(--fg); margin-inline: clamp(8px, 1.7vw, 24px); border-radius: var(--r); }
+  .cnext a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding-block: clamp(28px, 4vw, 56px); }
+  .cnext .band-meta { grid-column: 1 / -1; opacity: .8; }
+  .cnext-t { font-size: clamp(1.75rem, 1rem + 2.8vw, 3.5rem); line-height: 1; }
+  .cnext i { width: clamp(48px, 6vw, 84px); height: clamp(48px, 6vw, 84px); border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; transition: transform .35s var(--ease); }
+  .cnext i svg { width: 40%; height: 40%; } .cnext a:hover i { transform: rotate(-45deg); }
+  @media (max-width: 900px) { .chead-grid, .cbody { grid-template-columns: minmax(0, 1fr); } .cbody-copy { position: static; } .chead-shot { margin-right: 0; } }
+</style>

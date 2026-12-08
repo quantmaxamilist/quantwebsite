@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkBand from '../../components/WorkBand.astro';
+import Enquiry from '../../components/Enquiry.astro';
+import { cases, features, mediaKey } from '../../data/work';
+import { work } from '../../data/site';
+const list = cases.filter((c) => c.tier === 'list');
+// the phone views in the header: five sites, each drifting slowly down its own page (no hover needed)
+const phones = ['goldtrop-fishing', 'voyager-camper-conversions', 'asteria', 'loughside-boat-sales', 'jaggerz-takeaway'].map((sl) => cases.find((c) => c.slug === sl)!);
+const pace = [74, 88, 66, 80, 70];
+---
+<Base title="Our Work — QuantWeb | QuantWeb Studio" description="Real client websites designed, built and shipped by QuantWeb — high-performance web design and SEO for businesses across South Wales and the UK." canonical="/work" current="/work">
+  <section class="whead">
+    <canvas class="ink" data-ink aria-hidden="true"></canvas>
+    <div class="wrap whead-grid">
+      <div class="whead-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Work</span></nav>
+        <p class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>Work</p>
+        <h1>Our work</h1>
+        <p class="lead">{work.page}</p>
+      </div>
+      <div class="wphones" aria-hidden="true">
+        <div class="wphones-in">
+          {phones.map((c, i) => (
+            <div class="wph" data-vh style={`--d:${pace[i]}s;--up:${i % 2 ? 1 : 0}`}>
+              <img src={`/media/work/${mediaKey[c.slug]}-drift-320.webp`} width="320" height="2400" alt="" loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wbands"><div class="bands">{features.map((c, i) => <WorkBand c={c} n={i + 1} tag="h2" />)}</div></section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead"><h2 class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>More live sites</h2></div>
+      <div class="more">
+        {list.map((c) => (
+          <article>
+            <p class="band-meta">{c.tag} · {c.meta}</p>
+            <h3><a href={`/work/${c.slug}`}>{c.name}</a></h3>
+            <p><b>Before</b> {c.challenge}</p>
+            <p><b>What we built</b> {c.did}</p>
+            <ul class="chips">{c.chips.map((t) => <li class="chip">{t}</li>)}</ul>
+            <div class="btns"><a class="qbtn qbtn--sm ext" href={c.url} target="_blank" rel="noopener">Visit live site <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Enquiry />
+</Base>
+<style>
+  .whead { position: relative; overflow: clip; --u: min(.92vw, 1.5svh); }
+  .whead-grid { position: relative; z-index: 1; }
+  .whead-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(20px, 4vw, 60px); align-items: center; min-height: min(66vh, 600px); }
+  .whead-copy { display: grid; gap: 20px; justify-items: start; padding-block: clamp(28px, 5vw, 64px); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .8125rem; color: var(--mute); }
+  .crumbs a::after { content: '/'; margin-left: 8px; opacity: .5; } .crumbs a:hover { color: var(--ink); }
+  /* five phone screens on the same angled sheet as the homepage windows; each drifts down its own page */
+  .wphones { perspective: 2400px; perspective-origin: 20% 45%; }
+  .wphones-in { display: flex; gap: calc(var(--u) * 1.5); align-items: flex-start; padding-block: calc(var(--u) * 3.4); transform-origin: 0 50%; transform: rotateY(-20deg) rotateX(10deg) rotateZ(3.5deg); }
+  .wph { flex: none; width: calc(var(--u) * 10.4); aspect-ratio: 9 / 19; border-radius: calc(var(--u) * 1.7); overflow: hidden; background: var(--tint); border: calc(var(--u) * .28) solid var(--ink); box-shadow: 0 calc(var(--u) * 2.4) calc(var(--u) * 5) rgba(12, 12, 13, .16), 0 4px 14px rgba(12, 12, 13, .05); margin-top: calc(var(--u) * 3.4 * var(--up)); }
+  .wph img { width: 100%; height: auto; will-change: transform; animation: drift var(--d) ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateY(calc(-100% + var(--vh, 300px))); } }
+  :global(.js) .wph { animation: phin 1.2s var(--ease) both; } :global(.js) .wph:nth-child(2) { animation-delay: .08s; } :global(.js) .wph:nth-child(3) { animation-delay: .16s; } :global(.js) .wph:nth-child(4) { animation-delay: .24s; } :global(.js) .wph:nth-child(5) { animation-delay: .32s; }
+  @keyframes phin { from { opacity: 0; translate: 0 calc(var(--u) * 2); } }
+  .wbands { padding-bottom: 0; }
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .more article { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 2.6vw, 34px); display: grid; gap: 14px; align-content: start; justify-items: start; }
+  .more h3 a:hover { text-decoration: underline; text-decoration-color: var(--green); }
+  .more p { color: var(--mute); font-size: 1rem; }
+  .more p b { display: block; font-size: .8125rem; font-weight: 450; color: var(--ink); margin-bottom: 2px; }
+  .more .band-meta { color: var(--mute); font-size: .75rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 900px) { .whead { --u: 2.5vw; } .whead-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; } .wphones { perspective: 1400px; margin-right: calc(-1 * var(--gutter)); } .wphones-in { padding-block: 0 calc(var(--u) * 5); transform: rotateY(-12deg) rotateX(7deg) rotateZ(2.5deg); } .more { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .wph img, :global(.js) .wph { animation: none; } }
+</style>
