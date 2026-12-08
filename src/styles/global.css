@@ -120,6 +120,17 @@ a.chip:hover { background: var(--ink); color: var(--paper); border-color: var(--
 .band:hover .phone img, .scroller:hover img { transform: translateY(calc(-100% + var(--vh, 520px))); }
 @media (min-width: 1100px) and (min-height: 780px) { .bands--stack .band { position: sticky; top: calc(var(--head) + 14px); min-height: 600px; } }
 @media (max-width: 900px) { .band { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; } .band .btns { margin-top: 4px; } .band-vis { min-height: 0; aspect-ratio: 4 / 3.4; margin-top: 8px; } .shot { width: 92%; } .phone { bottom: -30px; width: 36%; min-width: 0; border-radius: 20px 20px 0 0; border-width: 4px; } }
+/* phones: the whole desktop shot shows, the phone sits fully inside the card, and the four scores share one row */
+@media (max-width: 600px) {
+  .band { padding: 20px 18px 22px; }
+  .band-vis { aspect-ratio: auto; padding-bottom: 13%; }
+  .shot { position: relative; width: 100%; border-radius: 10px; }
+  .phone { right: 10px; bottom: 0; width: 25%; aspect-ratio: 9 / 19; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 14px 34px rgba(12, 12, 13, .3); }
+  .reads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .read { font-size: .6875rem; text-align: center; }
+  .read-ring { width: 56px; height: 56px; } .read-ring b { font-size: 1rem; }
+  .reads--lg .read-ring { width: 64px; height: 64px; } .reads--lg .read-ring b { font-size: 1.125rem; }
+}
 
 /* forms */
 .field { display: grid; gap: 6px; }
