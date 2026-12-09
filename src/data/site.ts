@@ -6,15 +6,13 @@
 // No prices anywhere on the site (Jack, 8 Dec 2026: "we dont need to mention our prices at all").
 // scripts/make-data.py strips them from the area pages too.
 export const email = 'admin@quantweb.co.uk';
-// Web3Forms access keys are public by design. Same key as the previous site, used when the env var is not set.
-export const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '299043d6-7680-42f6-9cef-c9d9133c6090';
+export const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 
 export const meta = {
-  // 8 Dec 2026 go-live: title and description keep the South & West Wales terms the old homepage ranked for,
-  // so the redesign does not cost local rankings. Jack's UK-wide wording, to try later as a measured change:
-  // 'QuantWeb | Web Design Studio for UK Businesses — Hand-Coded Websites'
-  title: 'QuantWeb | Web Design South & West Wales — Pembrokeshire, Carmarthenshire, Swansea & Cardiff',
-  description: 'QuantWeb — web design, apps, software and local SEO across South and West Wales. Fast, hand-coded websites for businesses in Pembrokeshire, Carmarthenshire, Ceredigion, Swansea, Neath Port Talbot, Bridgend, Cardiff, Newport and across the UK.',
+  // CHANGED 8 Dec 2026 (Jack: "we shouldn't limit ourselves to Wales"). Old title, if search traffic drops:
+  // 'QuantWeb | Web Design South & West Wales — Pembrokeshire, Carmarthenshire, Swansea & Cardiff'
+  title: 'QuantWeb | Web Design Studio for UK Businesses — Hand-Coded Websites',
+  description: 'QuantWeb is a small web design studio working with businesses across the UK, based in South Wales. Hand-coded websites, web and mobile apps, and software such as booking systems, dashboards and CRMs.',
 };
 
 export const links = {

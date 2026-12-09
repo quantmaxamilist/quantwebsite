@@ -23,14 +23,14 @@ const pace = [74, 88, 66, 80, 70];
         <div class="wphones-in">
           {phones.map((c, i) => (
             <div class="wph" data-vh style={`--d:${pace[i]}s;--up:${i % 2 ? 1 : 0}`}>
-              <img src={`/media/work/${mediaKey[c.slug]}-drift-320.webp`} width="320" height="2400" alt="" loading="lazy" decoding="async" />
+              <img src={`/media/work/${mediaKey[c.slug]}-drift-320.webp`} width="320" height="2400" alt="" loading="lazy" fetchpriority="low" decoding="async" />
             </div>
           ))}
         </div>
       </div>
     </div>
   </section>
-  <section class="wbands"><div class="bands">{features.map((c, i) => <WorkBand c={c} n={i + 1} tag="h2" />)}</div></section>
+  <section class="wbands"><div class="bands">{features.map((c, i) => <WorkBand c={c} n={i + 1} tag="h2" eager={i === 0} />)}</div></section>
   <section class="sec">
     <div class="wrap">
       <div class="shead"><h2 class="eyebrow"><svg class="q" aria-hidden="true"><use href="#q"/></svg>More live sites</h2></div>
@@ -39,7 +39,7 @@ const pace = [74, 88, 66, 80, 70];
           <article>
             <p class="band-meta">{c.tag} · {c.meta}</p>
             <h3><a href={`/work/${c.slug}`}>{c.name}</a></h3>
-            <p><b>Before</b> {c.challenge}</p>
+            <p class="more-before"><b>Before</b> {c.challenge}</p>
             <p><b>What we built</b> {c.did}</p>
             <ul class="chips">{c.chips.map((t) => <li class="chip">{t}</li>)}</ul>
             <div class="btns"><a class="qbtn qbtn--sm ext" href={c.url} target="_blank" rel="noopener">Visit live site <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a></div>
@@ -51,7 +51,8 @@ const pace = [74, 88, 66, 80, 70];
   <Enquiry />
 </Base>
 <style>
-  .whead { position: relative; overflow: clip; --u: min(.92vw, 1.5svh); }
+  /* sized so the fifth phone ends inside the page margin, not against the screen edge (Jack, 9 Dec 2026) */
+  .whead { position: relative; overflow: clip; --u: min(.84vw, 1.4svh); }
   .whead-grid { position: relative; z-index: 1; }
   .whead-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(20px, 4vw, 60px); align-items: center; min-height: min(66vh, 600px); }
   .whead-copy { display: grid; gap: 20px; justify-items: start; padding-block: clamp(28px, 5vw, 64px); }
@@ -74,5 +75,18 @@ const pace = [74, 88, 66, 80, 70];
   .more .band-meta { color: var(--mute); font-size: .75rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   @media (max-width: 900px) { .whead { --u: 2.5vw; } .whead-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; } .wphones { perspective: 1400px; margin-right: calc(-1 * var(--gutter)); } .wphones-in { padding-block: 0 calc(var(--u) * 5); transform: rotateY(-12deg) rotateX(7deg) rotateZ(2.5deg); } .more { grid-template-columns: minmax(0, 1fr); } }
+  /* phones and tablets: three larger screens that fit the width, centred, instead of five running off the edge */
+  @media (max-width: 900px) {
+    .whead { --u: min(2.6vw, 2.2svh); }
+    .whead-copy { padding-block: 22px 8px; }
+    .wphones { margin-right: 0; perspective: 1200px; perspective-origin: 50% 40%; }
+    .wphones-in { justify-content: center; gap: calc(var(--u) * 1.4); padding-block: calc(var(--u) * 2) calc(var(--u) * 7); transform-origin: 50% 50%; transform: rotateY(-9deg) rotateX(6deg) rotateZ(2deg); }
+    .wph:nth-child(n + 4) { display: none; }
+  }
+  /* phones: the cards for the other sites drop their "Before" paragraph and keep three tags */
+  @media (max-width: 600px) {
+    .more-before { display: none; }
+    .more .chips li:nth-child(n + 4) { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .wph img, :global(.js) .wph { animation: none; } }
 </style>
