@@ -70,7 +70,7 @@ a.chip:hover { background: var(--ink); color: var(--paper); border-color: var(--
 .head.is-stuck { box-shadow: 0 1px 0 var(--line); }
 .head .wrap { height: 100%; display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
 .logo { display: inline-flex; align-items: center; font-weight: 600; font-size: 1.3125rem; letter-spacing: -.045em; line-height: 1; }
-.logo .q { font-size: 1.06em; color: var(--accent); margin-right: .03em; transform: translateY(.07em); }
+.logo .q { font-size: 1.06em; color: var(--accent); margin-right: -.1em; transform: translateY(.07em); }
 .nav { display: flex; gap: clamp(16px, 2.2vw, 30px); font-size: .9375rem; margin-left: auto; color: var(--mute); }
 .nav a { padding: 8px 0; transition: color .2s; }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); }
@@ -135,8 +135,8 @@ a.chip:hover { background: var(--ink); color: var(--paper); border-color: var(--
   /* the four scores in one row */
   .reads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; width: 100%; max-width: 360px; }
   .read { font-size: .75rem; text-align: center; }
-  .read-ring, .reads--lg .read-ring { width: 54px; height: 54px; }
-  .read-ring b, .reads--lg .read-ring b { font-size: 1rem; }
+  .read-ring { width: 54px; height: 54px; } .read-ring b { font-size: 1rem; }
+  .reads--lg .read-ring { width: 64px; height: 64px; } .reads--lg .read-ring b { font-size: 1.125rem; }
   .read-note { margin-top: 10px; font-size: .75rem; }
 }
 
