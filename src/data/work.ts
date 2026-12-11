@@ -12,7 +12,7 @@ export type Case = {
 };
 
 export const cases: Case[] = [
-  { slug: 'goldtrop-fishing', name: 'Goldtrop Fishing', tag: 'Fishing lures & online shop', meta: 'Hand-carved fishing lures · Pembrokeshire', url: 'https://goldtropfishing.com', domain: 'goldtropfishing.com',
+  { slug: 'goldtrop-fishing', name: 'Goldtrop Fishing', tag: 'Fishing lures & online shop', meta: 'Hand-carved fishing lures · Wales', url: 'https://goldtropfishing.com', domain: 'goldtropfishing.com',
     title: 'A new online shop for Goldtrop Fishing', blurb: "An online shop for hand-carved fishing lures. The oval in their logo became the window onto their footage, and every lure is shown held in a hand.",
     challenge: "Goldtrop sell hand-carved, hand-painted lures. They wanted a shop that looked like nothing else in fishing.",
     did: "A shop built from scratch on their Shopify catalogue. The logo's oval is a film window, every lure is cut out and shown in a hand, you can shop by weight, and anglers' catches have their own wall.",
@@ -37,7 +37,7 @@ export const cases: Case[] = [
     challenge: "A fee-free mortgage broker needed a bold site people would trust, that says who they help and carries every FCA disclaimer in the right place.",
     did: "A gold-and-black site with a section for first-time buyers, the self-employed and landlords, a three-step process, the full FCA regulatory text and a working contact form, live on their own domain.",
     chips: ['Bold Brand Design', 'Multi-page Build', 'FCA Compliance', 'Web3Forms', 'Local SEO'], bg: '#FFC400', fg: '#111111', ac: '#111111', acfg: '#FFC400', tier: 'feature' },
-  { slug: 'jaggerz-takeaway', name: 'Jaggerz Takeaway', tag: 'Food & takeaway', meta: 'Fresh food & coffee · Narberth, Pembrokeshire', url: 'https://jaggerztakeaway.co.uk', domain: 'jaggerztakeaway.co.uk',
+  { slug: 'jaggerz-takeaway', name: 'Jaggerz Takeaway', tag: 'Food & takeaway', meta: 'Fresh food & coffee · Narberth, Wales', url: 'https://jaggerztakeaway.co.uk', domain: 'jaggerztakeaway.co.uk',
     title: 'Putting Jaggerz on the map in Narberth', blurb: "A takeaway in Narberth. The real menu, opening hours, Google reviews and a button that rings the shop.",
     challenge: "A new takeaway in Narberth needed a site that showed its real menu and prices and made it easy for locals to call or find them.",
     did: "A warm one-page site with the real menu, live opening hours, real Google reviews and click-to-call, plus local SEO so it ranks for \"takeaway Narberth\". Built in days, on a custom domain.",

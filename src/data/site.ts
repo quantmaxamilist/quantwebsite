@@ -10,11 +10,11 @@ export const email = 'admin@quantweb.co.uk';
 export const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '299043d6-7680-42f6-9cef-c9d9133c6090';
 
 export const meta = {
-  // 8 Dec 2026 go-live: title and description keep the South & West Wales terms the old homepage ranked for,
-  // so the redesign does not cost local rankings. Jack's UK-wide wording, to try later as a measured change:
-  // 'QuantWeb | Web Design Studio for UK Businesses — Hand-Coded Websites'
-  title: 'QuantWeb | Web Design South & West Wales — Pembrokeshire, Carmarthenshire, Swansea & Cardiff',
-  description: 'QuantWeb — web design, apps, software and local SEO across South and West Wales. Fast, hand-coded websites for businesses in Pembrokeshire, Carmarthenshire, Ceredigion, Swansea, Neath Port Talbot, Bridgend, Cardiff, Newport and across the UK.',
+  // 11 Dec 2026, Jack: less Pembrokeshire, "just go with the uk or wales". The county and town searches are left to the
+  // 75 area pages, which each carry their own place in the title. Go-live title (8 Dec), if local rankings drop:
+  // 'QuantWeb | Web Design South & West Wales — Pembrokeshire, Carmarthenshire, Swansea & Cardiff'
+  title: 'QuantWeb | Web Design in South Wales & across the UK',
+  description: 'QuantWeb is a web design studio based in South Wales, working with businesses across Wales and the UK. Hand-coded websites, web and mobile apps, and software such as booking systems, CMS, dashboards and CRMs.',
 };
 
 export const links = {
@@ -49,7 +49,7 @@ export const work = {
   // the eyebrow and the "Six of our … live sites" line beside the heading were taken out at Jack's request (8 Dec 2026)
   h2: 'Recent projects',
   all: 'All ten sites',
-  page: 'Ten live sites, built for businesses from Pembrokeshire to Fermanagh. Open any of them and try it on your phone.',
+  page: 'Ten live sites, built for businesses across the UK. Open any of them and try it on your phone.',
 };
 
 export const how = {
@@ -137,7 +137,7 @@ export const enquiry = {
 export const footer = {
   cols: [
     { h: 'Services', items: [['Websites', '/#services'], ['Web apps and mobile apps', '/#services'], ['Software', '/#services']] },
-    { h: 'Areas', items: [['West Wales', '/web-design/west-wales'], ['South Wales', '/web-design/south-wales'], ['Pembrokeshire', '/web-design/pembrokeshire'], ['Carmarthenshire', '/web-design/carmarthenshire'], ['All areas', '/web-design']] },
+    { h: 'Areas', items: [['South Wales', '/web-design/south-wales'], ['West Wales', '/web-design/west-wales'], ['All areas', '/web-design']] },
     { h: 'More', items: [['How it works', '/#how'], ['Questions', '/#faq'], ['Google reviews', links.reviews], ['llms.txt', '/llms.txt']] },
     { h: 'QuantWeb', items: [['Work', '/work'], ['About', '/#about'], ['Get a quote', '/#contact'], ['Privacy Policy', '/privacy'], ['Instagram', links.instagram]] },
   ],

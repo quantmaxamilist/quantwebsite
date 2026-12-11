@@ -8,7 +8,8 @@ import { meta, hero, work, how, services, areas, faq, about, links } from '../da
 import { cases, mediaKey } from '../data/work';
 
 const by = (slug: string) => cases.find((c) => c.slug === slug)!;
-// each hero window plays a short visit to a client site, then moves on to its second one.
+// each hero window plays a short visit to a client site, then moves on to its second one. Goldtrop and Voyager take
+// turns in the large window (kept on 11 Dec 2026 after trying Goldtrop alone there).
 // RS1 Capital and Dream Home Mortgages are left out of the hero at Jack's request (8 Dec 2026); Boxed Fresh is off the
 // site altogether (same day), so Loughside plays on its own in the third window.
 const stack = [
@@ -27,7 +28,8 @@ const logos = [
   { k: 'ecoheat', name: 'EcoHeat ASHP', w: 125, h: 50 }, { k: 'jaggerz', name: 'Jaggerz Takeaway', w: 67, h: 65 },
 ];
 const rowA = cases.slice(0, 6), rowB = [...cases.slice(6), cases[0]];
-const counties = ['Pembrokeshire', 'Carmarthenshire', 'Ceredigion', 'Swansea', 'Neath Port Talbot', 'Bridgend', 'Vale of Glamorgan', 'Cardiff', 'Rhondda Cynon Taf', 'Merthyr Tydfil', 'Caerphilly', 'Newport', 'Torfaen', 'Monmouthshire', 'Blaenau Gwent'];
+// the three Welsh region pages, not the fifteen counties (Jack, 11 Dec 2026: less Pembrokeshire, "go with the uk or wales")
+const regions = ['South Wales', 'West Wales', 'South West Wales'];
 const slug = (s: string) => s.toLowerCase().replace(/ /g, '-');
 const faqLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const href = (h?: string) => (h === 'reviews' ? links.reviews : h);
@@ -172,7 +174,7 @@ const href = (h?: string) => (h === 'reviews' ? links.reviews : h);
       <div class="areas-r">
         <p class="lead">{areas.sub}</p>
         <p class="lead">{areas.local}</p>
-        <ul class="chips">{counties.map((c) => <li><a class="chip" href={`/web-design/${slug(c)}`}>{c}</a></li>)}<li><a class="chip chip--all" href="/web-design">{areas.all}</a></li></ul>
+        <ul class="chips">{regions.map((c) => <li><a class="chip" href={`/web-design/${slug(c)}`}>{c}</a></li>)}<li><a class="chip chip--all" href="/web-design">{areas.all}</a></li></ul>
       </div>
     </div>
   </section>
