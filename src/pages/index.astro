@@ -17,11 +17,12 @@ const stack = [
   { x: 0, y: 32.2, w: 22.2, sites: ['asteria', 'jaggerz-takeaway'] },
   { x: 23.8, y: 32.2, w: 22.2, sites: ['loughside-boat-sales'] },
 ].map((s) => ({ ...s, list: s.sites.map(by) }));
-const featured = ['goldtrop-fishing', 'voyager-camper-conversions', 'asteria', 'loughside-boat-sales', 'dream-home-mortgages', 'jaggerz-takeaway'].map(by);
+// Blue Palm takes Dream Home's place in the six (14 Dec 2026); Dream Home stays on the work page
+const featured = ['goldtrop-fishing', 'voyager-camper-conversions', 'asteria', 'loughside-boat-sales', 'blue-palm', 'jaggerz-takeaway'].map(by);
 // the moving band of client logos from the old site (Jack, 8 Dec 2026). The eight navy logos are the old site's own
 // files; Goldtrop's and Loughside's are their own logos, painted the same navy. Sizes are the old site's display sizes.
 const logos = [
-  { k: 'goldtrop', name: 'Goldtrop Fishing', w: 157, h: 54 }, { k: 'loughside', name: 'Loughside Boat Sales', w: 110, h: 65 },
+  { k: 'goldtrop', name: 'Goldtrop Fishing', w: 157, h: 54 }, { k: 'loughside', name: 'Loughside Boat Sales', w: 110, h: 65 }, { k: 'bluepalm', name: 'Blue Palm', w: 62, h: 62 },
   { k: 'asteria', name: 'Asteria', w: 165, h: 36 }, { k: 'voyager', name: 'Voyager Camper Conversions', w: 194, h: 48 },
   { k: 'dreamhome', name: 'Dream Home Mortgages', w: 86, h: 75 }, { k: 'vector', name: 'Vector Specialist', w: 77, h: 75 },
   { k: 'rs1', name: 'RS1 Capital', w: 89, h: 60 }, { k: 'scarlatt', name: 'Scarlatt Property Development', w: 151, h: 42 },
@@ -149,8 +150,8 @@ const href = (h?: string) => (h === 'reviews' ? links.reviews : h);
     </div>
   </section>
 
-  <!-- 6. All ten, angled and moving -->
-  <section class="tilt" aria-label="All ten client sites">
+  <!-- 6. All eleven, angled and moving -->
+  <section class="tilt" aria-label="All eleven client sites">
     <div class="tilt-in">
       {[rowA, rowB].map((row, r) => (
         <div class:list={['tilt-row', r === 1 && 'tilt-row--b']}>

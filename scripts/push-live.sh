@@ -16,7 +16,7 @@ git remote get-url live >/dev/null 2>&1 || git remote add live https://github.co
 clean_tree() { # the tree of commit $1 without the design notes
   local idx; idx=$(mktemp -u)
   GIT_INDEX_FILE="$idx" git read-tree "$1"
-  GIT_INDEX_FILE="$idx" git rm -r -q --cached --ignore-unmatch design DIRECTION.md
+  GIT_INDEX_FILE="$idx" git rm -r -q -f --cached --ignore-unmatch design DIRECTION.md  # -f: only the temporary index is touched
   GIT_INDEX_FILE="$idx" git write-tree
   rm -f "$idx"
 }

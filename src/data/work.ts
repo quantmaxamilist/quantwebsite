@@ -1,6 +1,7 @@
 // Case studies. Rewritten in plain words on 8 Dec 2026 at Jack's request; the facts are those of the old /work page.
 // Goldtrop Fishing and Loughside Boat Sales are NEW (added 7 Dec 2026): written from the project records and each
 // client's live site, for Jack to approve.
+// Blue Palm added 14 Dec 2026 at Jack's suggestion: live on its own domain with a QuantWeb credit; facts from its live site.
 // The Boxed Fresh Meals Co. was taken off the site at Jack's request (8 Dec 2026); /work/boxed-fresh redirects to /work.
 // `tier: 'list'` keeps the copy and link on /work without showing the design large.
 import lighthouse from './lighthouse.json';
@@ -32,6 +33,11 @@ export const cases: Case[] = [
     challenge: "Loughside needed its boats for sale, brokerage, detailing and servicing on one clear site, with listings it could keep up to date itself.",
     did: "A site built around the four things Loughside does, taken from the four blades of the propeller in its logo. Boats and trailers for sale are managed from a simple listings system, each with its own page.",
     chips: ['Boats for Sale', 'Listings System', 'Brokerage', 'Detailing & Servicing', 'Trailers'], bg: '#0B1A33', fg: '#F3F6F8', ac: '#3B4FC4', acfg: '#FFFFFF', tier: 'feature', isNew: true },
+  { slug: 'blue-palm', name: 'Blue Palm', tag: 'Property & accommodation', meta: 'Serviced apartments · Cardiff', url: 'https://www.bluepalmproperty.co.uk', domain: 'bluepalmproperty.co.uk',
+    title: 'Corporate stays in Cardiff for Blue Palm', blurb: "Serviced apartments in Pontcanna, Cardiff, for professionals on assignment. Every apartment has its own page and gallery, with separate pages for companies and landlords.",
+    challenge: "Blue Palm lets serviced apartments in Pontcanna to professionals, relocating staff and production teams, and manages homes for landlords. It needed one site that speaks to both.",
+    did: "A site in navy and cream with an editorial serif. The homepage opens on one of their apartments, each of the nine apartments has its own page and photo gallery, companies, landlords and Pontcanna have their own pages, and stays are booked through an enquiry form.",
+    chips: ['Apartment Pages', 'Photo Galleries', 'Corporate Stays', 'Landlord Pages', 'Enquiry Form', 'Blog'], bg: '#F5F2EB', fg: '#0A1330', ac: '#213D99', acfg: '#FFFFFF', tier: 'feature', isNew: true },
   { slug: 'dream-home-mortgages', name: 'Dream Home Mortgages', tag: 'Mortgages & finance', meta: 'Fee-free mortgage broker · Wakefield', url: 'https://dreamhomemortgages.co.uk', domain: 'dreamhomemortgages.co.uk',
     title: 'A bold, compliant site for Dream Home Mortgages', blurb: "A fee-free mortgage broker in Wakefield. Gold and black, clear about who they help, with every FCA line where it has to be.",
     challenge: "A fee-free mortgage broker needed a bold site people would trust, that says who they help and carries every FCA disclaimer in the right place.",
@@ -67,14 +73,15 @@ export const cases: Case[] = [
 // media file prefix (public/media/work/<key>-*.webp) and Lighthouse key for each case
 export const mediaKey: Record<string, string> = {
   'goldtrop-fishing': 'goldtrop', 'voyager-camper-conversions': 'voyager', asteria: 'asteria', 'loughside-boat-sales': 'loughside',
-  'dream-home-mortgages': 'dreamhome', 'jaggerz-takeaway': 'jaggerz', 'rs1-capital': 'rs1',
+  'dream-home-mortgages': 'dreamhome', 'jaggerz-takeaway': 'jaggerz', 'rs1-capital': 'rs1', 'blue-palm': 'bluepalm',
   'vector-specialist': 'vector', 'scarlatt-property': 'scarlatt', 'ecoheat-ashp': 'ecoheat',
 };
 
-// Readings are shown only where the measured mobile performance score is 97 or more (see DIRECTION.md).
+// Readings are shown only where the measured mobile performance score is 97 or more and the other three are 90 or more
+// (Blue Palm scores 98 but 79 for best practices, because of a Google Ads tag on its site).
 export function readings(slug: string) {
   const r = (lighthouse as Record<string, any>)[mediaKey[slug]];
-  if (!r || r.perf < 97) return null;
+  if (!r || r.perf < 97 || Math.min(r.a11y, r.bp, r.seo) < 90) return null;
   return { scores: [[r.perf, 'Performance'], [r.a11y, 'Accessibility'], [r.bp, 'Best practices'], [r.seo, 'SEO']] as [number, string][], date: r.date as string, url: r.url as string };
 }
 export const features = cases.filter((c) => c.tier === 'feature');

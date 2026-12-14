@@ -194,6 +194,21 @@ const TOURS = {
     },
   },
   // not in the hero: a plain, slow scroll for the work card and the case-study header
+  bluepalm: {
+    url: 'https://www.bluepalmproperty.co.uk/',
+    run: async (t) => {
+      await t.hold(3400); // the intro plays as the page opens
+      await t.move(760, 480, 600);
+      await t.scroll(1050, 5200);
+      await t.hold(500);
+      await t.hover('View apartment', { ms: 750 });
+      await t.hold(400);
+      await t.click('View apartment', { ms: 600, nav: true, settle: 1700 });
+      await t.move(700, 480, 600);
+      await t.scroll(520, 3400);
+      await t.hold(700);
+    },
+  },
   dreamhome: { url: 'https://dreamhomemortgages.co.uk/', run: async (t) => { await t.hold(1800); await t.move(820, 480, 500); await t.scroll(2300, 12500); await t.hold(900); } },
   rs1: { url: 'https://rs1.uk/', run: async (t) => { await t.hold(1800); await t.move(820, 480, 500); await t.scroll(2300, 12500); await t.hold(900); } },
 };

@@ -48,8 +48,8 @@ export const hero = {
 export const work = {
   // the eyebrow and the "Six of our … live sites" line beside the heading were taken out at Jack's request (8 Dec 2026)
   h2: 'Recent projects',
-  all: 'All ten sites',
-  page: 'Ten live sites, built for businesses across the UK. Open any of them and try it on your phone.',
+  all: 'All eleven sites',
+  page: 'Eleven live sites, built for businesses across the UK. Open any of them and try it on your phone.',
 };
 
 export const how = {

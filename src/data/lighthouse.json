@@ -130,5 +130,16 @@
   "bytes": 1303,
   "date": "2026-12-08",
   "url": "https://www.quantweb.co.uk/"
+ },
+ "bluepalm": {
+  "perf": 98,
+  "a11y": 95,
+  "bp": 79,
+  "seo": 100,
+  "lcp": 1.79,
+  "cls": 0.025,
+  "bytes": 1095,
+  "date": "2026-12-14",
+  "url": "https://www.bluepalmproperty.co.uk/"
  }
 }

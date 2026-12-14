@@ -2,7 +2,8 @@
 // Usage: node scripts/make-media.mjs <captures-folder>
 import sharp from 'sharp'; import { mkdirSync, existsSync } from 'node:fs';
 const src = process.argv[2]; const out = new URL('../public/media/work/', import.meta.url).pathname; mkdirSync(out, { recursive: true });
-const names = ['goldtrop','loughside','asteria','voyager','dreamhome','jaggerz','rs1','vector','scarlatt','ecoheat'];
+// pass names after the folder to redo only those (e.g. `node scripts/make-media.mjs <captures> bluepalm`)
+const names = process.argv.length > 3 ? process.argv.slice(3) : ['goldtrop','loughside','asteria','voyager','dreamhome','jaggerz','rs1','vector','scarlatt','ecoheat','bluepalm'];
 for (const n of names) {
   // desktop top (2880x1800) -> 1600 + 900
   for (const w of [1600, 900]) await sharp(`${src}/${n}-d-top2.png`).resize({ width: w }).webp({ quality: 78 }).toFile(`${out}${n}-desk-${w}.webp`);
